@@ -18,6 +18,6 @@ def read_balance(account_id: str):
 
     return {
         "account_id": account_id,
-        "account_balance": available_balance, 
+        "balance_kobo": available_balance, 
         "currency": "NGN"
     }
