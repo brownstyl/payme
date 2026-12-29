@@ -6,6 +6,7 @@ app = FastAPI()
 balances = {
     "ACC001": 20000,
     "ACC002": 50000,
+    "ACC003": 50000,
 }
 
 @app.get("/account/{account_id}/balance")
