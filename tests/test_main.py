@@ -3,31 +3,31 @@ from payme.main import app
 
 #Using (AAA) Arrange, Act and Assert
 def test_read_existing_account_balance():
-        #ARRANGE
+    #ARRANGE
     client = TestClient(app)
 
-        #ACT
+    #ACT
     response = client.get("/account/ACC001/balance")
 
-        #ASSERT
+    #ASSERT
     assert response.status_code == 200
 
-    expected_data = response.json()
+    data = response.json()
 
 
-    assert expected_data['balance_kobo'] == 20000
-    assert expected_data['account_id'] == "ACC001"
-    assert expected_data['currency'] == "NGN"
+    assert data['balance_kobo'] == 20000
+    assert data['account_id'] == "ACC001"
+    assert data['currency'] == "NGN"
 
 
 def test_read_missing_account_balance():
-        #ARRANGE
+    #ARRANGE
     client = TestClient(app)
 
-        #ACT
+    #ACT
     response = client.get("/account/ACC099/balance")
 
-        #ASSERT
+    #ASSERT
     assert response.status_code == 404
 
     data = response.json()
